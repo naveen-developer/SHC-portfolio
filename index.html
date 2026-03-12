@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHC – Sarita Handmade Collection | artisan jewellery</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font: Inter + Playfair Display for accent -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fefaf5;  /* warm cream */
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #3e2c1f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* logo + brand */
+    .logo-shc {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      background: #b28b5e;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      box-shadow: 0 10px 12px -8px #b28b5e80;
+      font-family: 'Playfair Display', serif;
+    }
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .logo-text span {
+      color: #b28b5e;
+      font-weight: 300;
+      font-size: 1rem;
+      display: block;
+      line-height: 1.2;
+    }
+
+    /* navigation minimal */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #3e2c1f;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #b28b5e;
+      color: #8b5a2b;
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(120deg, #fff6ed, #fae9db);
+      border-radius: 3rem;
+      padding: 3rem 2.5rem;
+      margin: 1.5rem 0 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      box-shadow: 0 25px 35px -15px #d9c2aa;
+    }
+    .hero-content {
+      flex: 1 1 350px;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 600;
+      color: #4a3320;
+      line-height: 1.2;
+    }
+    .hero-highlight {
+      background: white;
+      border-radius: 60px;
+      padding: 0.8rem 1.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      margin: 1.5rem 0;
+    }
+    .hero-highlight i {
+      color: #b28b5e;
+      font-size: 1.8rem;
+    }
+    .hero-image {
+      flex: 1 1 300px;
+      background: url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=800&auto=format') center/cover;
+      min-height: 280px;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 30px -10px #9b7e64;
+      border: 5px solid white;
+    }
+
+    /* feature list (handcraft) */
+    .craft-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .craft-badge {
+      background: white;
+      padding: 0.5rem 1.5rem 0.5rem 1rem;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      box-shadow: 0 5px 10px #e7d5c2;
+    }
+    .craft-badge i { color: #b28b5e; }
+
+    /* section titles - all use proper heading levels in HTML */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #4a3320;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #776b5d;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      font-size: 1.2rem;
+    }
+
+    /* product gallery – handmade pieces */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+          align-items: flex-start;
+    }
+    .product-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -10px #c9b09b;
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 30px -8px #a68973;
+    }
+    .product-img {
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      transition: 0.5s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.04);
+    }
+    .product-info {
+      padding: 1.5rem;
+    }
+    /* heading inside card is H3 with improved price layout */
+    .product-info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 0.3rem 0;
+      font-family: 'Inter', sans-serif;
+    }
+    .price-wrapper {
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+    }
+    .discount-price{
+      font-weight: 700;
+      color: #9b6e42;
+      font-size: 1.3rem;
+    }
+    
+    .price-text {
+      font-weight: 700;
+      color: #6f573f;
+      font-size: 0.8rem;
+          margin-top: 10px;
+    }
+    .original-price {
+      font-size: 0.95rem;
+      color: #a18f81;
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+    /* smaller font size for description text as requested */
+    .product-info .description {
+      color: #685b4e;
+      margin: 0.5rem 0 0 0;
+      font-size: 0.85rem;   /* smaller than default */
+      line-height: 1.4;
+    }
+
+    /* customer review cards */
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .review-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 12px 20px -10px #d9c2aa;
+      border: 1px solid #f5e1d0;
+    }
+    .stars {
+      color: #eab308;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .review-text {
+      font-style: italic;
+      font-size: 1rem;
+      margin: 1rem 0;
+      color: #4f3f31;
+    }
+    .customer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 600;
+    }
+    .customer img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* contact & trust section */
+    .contact-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: #fcf3ea;
+      border-radius: 3rem;
+      padding: 3.5rem 2.5rem;
+      margin: 5rem 0;
+    }
+    .contact-form {
+      flex: 2 1 350px;
+    }
+    .trust-badges {
+      flex: 1 1 250px;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 15px 20px -10px #e2cdbb;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border: 1px solid #ebdad0;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+    }
+    .form-group textarea {
+      border-radius: 2rem;
+      resize: vertical;
+    }
+    .btn-primary {
+          display: flex;
+    gap: 0.5rem;
+    align-items: center;
+      background: #b28b5e;
+      border: none;
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 12px 15px -8px #b28b5e;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #9c734b;
+      transform: scale(1.02);
+    }
+    .btn-primary i{
+      font-size: 1.3rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.8rem 0;
+    }
+    .trust-item i {
+      font-size: 2rem;
+      color: #b28b5e;
+      background: #fef1e6;
+      padding: 0.8rem;
+      border-radius: 50%;
+    }
+
+    /* social / whatsapp integration */
+    .social-row {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      margin: 2.5rem 0 1.5rem;
+    }
+    .social-circle {
+      background: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 12px #dccbba;
+      transition: 0.2s;
+      text-decoration: none;
+      color: #4a3320;
+    }
+    .social-circle:hover {
+      transform: translateY(-6px);
+      background: #b28b5e;
+      color: white;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+      box-shadow: 0 15px 20px -5px #128C7E;
+      z-index: 99;
+      transition: 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #20b859;
+    }
+
+    footer {
+      background: #3e2c1f;
+      color: #f0dbcc;
+      padding: 2.5rem;
+      text-align: center;
+      border-radius: 3rem 3rem 0 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* skip link for accessibility */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #b28b5e;
+      color: white;
+      padding: 8px 15px;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0 0 5px 0;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- floating whatsapp integration -->
+  <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <div class="container">
+    <!-- navbar with logo SHC -->
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="logo-shc">
+        <div class="logo-icon" aria-hidden="true">SHC</div>
+        <div class="logo-text">Sarita Handmade <span>collection</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#gallery">Collection</a>
+        <a href="#reviews">Loved by</a>
+        <a href="#contact">Reach out</a>
+      </div>
+    </nav>
+
+    <!-- HERO section: trust & warmth -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="craft-badges">
+          <div class="craft-badge"><i class="fas fa-hand-sparkles" aria-hidden="true"></i> 100% handmade</div>
+          <div class="craft-badge"><i class="fas fa-gem" aria-hidden="true"></i> ethical materials</div>
+        </div>
+        <h1>Jewellery that carries your story</h1>
+        <div class="hero-highlight">
+          <i class="fas fa-heart" aria-hidden="true"></i>
+          <span>Every piece crafted with love by Sarita</span>
+        </div>
+        <p style="font-size:1.2rem; color:#5b4a39; max-width:500px;">Custom orders welcome – design your heirloom with us.</p>
+        <div style="display:flex; gap:1rem; margin-top:2rem;">
+          <a href="#gallery" class="btn-primary"><i class="fas fa-rings-wedding" aria-hidden="true"></i> explore collection</a>
+          <a href="#contact" class="btn-primary" style="background:#9c7c63;"><i class="fab fa-whatsapp" aria-hidden="true"></i> custom order</a>
+        </div>
+      </div>
+      <div class="hero-image" role="img" aria-label="Handcrafted jewelry display"></div>
+    </div>
+
+    <!-- GALLERY section: product images with discount + original price, smaller description text -->
+    <main id="main-content">
+      <section id="gallery" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading" class="section-title reveal">handcrafted <span style="color:#b28b5e;" aria-hidden="true">❤️</span> collection</h2>
+        <div class="section-sub reveal">Earrings, rakhis, and custom pieces – each made with natural materials</div>
+        <div class="product-grid">
+          <!-- product 1 - bangles1 -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/bangles1.jpg');" role="img" aria-label="Kundan glam bangles"></div>
+            <div class="product-info">
+              <h3>Kundan Glam Bangles 
+                
+              </h3>
+              <div>
+                <span class="price-wrapper">
+                  <span class="discount-price">₹890/</span>
+                  <span class="price-text">Perproduct</span>
+                </span>
+              </div>
+              <p class="description">Handcrafted Kundan elegance for ethnic events – stylish and lightweight.✨</p>
+            </div>
+          </article>
+          <!-- product 2 - ear-ring1 -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/ear-ring1.jpg');" role="img" aria-label="Ethnic earrings"></div>
+            <div class="product-info">
+              <h3>Ethnic Earrings 
+                
+              </h3>
+              <div>
+                <span class="price-wrapper">
+                  <span class="discount-price">₹690/</span>
+                  <span class="price-text">Perproduct</span>
+                </span>
+              </div>
+              <p class="description">Lightweight handmade earrings designed for elegant everyday wear.✨</p>
+            </div>
+          </article>
+          <!-- product 3 - ear-ring2 -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/ear-ring2.jpg');" role="img" aria-label="Artisan crafted earrings"></div>
+            <div class="product-info">
+              <h3>Artisan Crafted Earrings 
+                
+              </h3>
+              <div><span class="price-wrapper">
+                  <span class="discount-price">₹790/</span>
+                  <span class="price-text">Perproduct</span>
+                </span></div>
+              <p class="description">Carefully handcrafted to bring timeless beauty to your style.✨</p>
+            </div>
+          </article>
+          <!-- product 4 - ear-ring5 -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/ear-ring5.jpg');" role="img" aria-label="Elegant handcrafted earrings"></div>
+            <div class="product-info">
+              <h3>Elegant Handcrafted Earrings 
+                
+              </h3>
+              <div>
+                <span class="price-wrapper">
+                  <span class="discount-price">₹590/</span>
+                  <span class="price-text">Perproduct</span>
+                </span>
+              </div>
+              <p class="description">Beautifully handcrafted earrings that add a touch of tradition and charm.✨</p>
+            </div>
+          </article>
+          <!-- product 5 - jwellery1 / necklace -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/jwellery1.jpg');" role="img" aria-label="Ethnic necklace"></div>
+            <div class="product-info">
+              <h3>Ethnic Necklace 
+                
+              </h3>
+              <div><span class="price-wrapper">
+                  <span class="discount-price">₹1550/</span>
+                  <span class="price-text">Perproduct</span>
+                </span></div>
+              <p class="description">A unique handmade necklace perfect for festive and cultural occasions.✨</p>
+            </div>
+          </article>
+          <!-- product 6 - rakhi2 -->
+          <article class="product-card reveal">
+            <div class="product-img" style="background-image: url('images/rakhi2.jpg');" role="img" aria-label="Festive handmade rakhi"></div>
+            <div class="product-info">
+              <h3>Festive Handmade Rakhi 
+                
+              </h3>
+              <div><span class="price-wrapper">
+                  <span class="discount-price">₹290/</span>
+                  <span class="price-text">Perproduct</span>
+                </span></div>
+              <p class="description">Handcrafted with care to celebrate the beautiful bond between brother and sister. ✨</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CUSTOMER REVIEW section – trust & real opinions -->
+      <section id="reviews" style="margin: 5rem 0;" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" class="section-title reveal">what our family says</h2>
+        <div class="section-sub reveal">real stories from beautiful people who wear SHC</div>
+        <div class="review-grid">
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"The earrings I ordered for my sister's wedding were absolutely stunning. Sarita even customized the color to match her lehenga. Pure magic!"</p>
+            <div class="customer">
+              <img src="https://lh3.googleusercontent.com/a-/ALV-UjVunmTzadDya4dDvBONn3KsKl0xbv7Bnrsy7gJrz_IIGcQKgep7kQ=s64-c-rp-mo-br100" alt="" aria-hidden="true">
+              <span>— Suchita Pashte, Mumbai</span>
+            </div>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"Got a custom rakhi for my brother and he loved the wooden charm. Packaging was so pretty, felt like a gift. Thank you SHC!"</p>
+            <div class="customer">
+              <img src="https://lh3.googleusercontent.com/a-/ALV-UjUqfRWLQc7j3R5BruGdTKjO-gtwJPsQc25Md6wFgTIpcxqqwiP0CA=s64-c-rp-mo-br100" alt="" aria-hidden="true">
+              <span>— Kanchan Kodi, Dombivli</span>
+            </div>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars" aria-label="4.5 out of 5 stars">★★★★½</div>
+            <p class="review-text">"I wear the terracotta necklace almost daily – lightweight and compliments everywhere. Great quality and craftsmanship."</p>
+            <div class="customer">
+              <img src="images/pooja-review.jpg" alt="" aria-hidden="true">
+              <span>— Pooja Gurram, Bhiwandi</span>
+            </div>
+          </article>
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="review-text">"Ordered a pair of jhumkas as a gift. They were packed with such care, and the note made it personal. Will definitely order again."</p>
+            <div class="customer">
+              <img src="images/random-review.jpg" alt="" aria-hidden="true">
+              <span>— Kushi, Pune</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT + TRUST / Instagram & WhatsApp integration & form -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="contact-trust reveal">
+          <div class="contact-form">
+            <h2 id="contact-heading" style="font-family: 'Playfair Display'; font-size: 2rem; margin-bottom: 1rem;">let’s create something just for you</h2>
+            <p style="margin-bottom: 2rem;">custom orders, questions, or just saying hi – we reply within hours</p>
+            <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you! (demo) we will reach out soon.');">
+              <div class="form-group">
+                <label for="name" class="sr-only">Your name</label>
+                <input type="text" id="name" placeholder="your name" required>
+              </div>
+              <div class="form-group">
+                <label for="email" class="sr-only">Email or Instagram</label>
+                <input type="email" id="email" placeholder="email / instagram handle" required>
+              </div>
+              <div class="form-group">
+                <label for="message" class="sr-only">Message</label>
+                <textarea id="message" rows="3" placeholder="tell us about your dream piece..."></textarea>
+              </div>
+              <button type="submit" class="btn-primary"><i class="fab fa-whatsapp" aria-hidden="true"></i> send via WhatsApp (demo)</button>
+            </form>
+            <!-- social media icons (instagram, whatsapp, mail) -->
+            <div class="social-row">
+              <a href="https://instagram.com/saritahandmade" class="social-circle" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="https://wa.me/919876543210" class="social-circle" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="mailto:sarita@shc.in" class="social-circle" target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+          <div class="trust-badges">
+            <h3 style="font-size:1.8rem; margin-bottom:1.2rem;">you’re in good hands</h3>
+            <div class="trust-item"><i class="fas fa-leaf" aria-hidden="true"></i> <span>eco-friendly materials</span></div>
+            <div class="trust-item"><i class="fas fa-truck" aria-hidden="true"></i> <span>free shipping over ₹999</span></div>
+            <div class="trust-item"><i class="fas fa-shield-heart" aria-hidden="true"></i> <span>secured & insured packing</span></div>
+            <div class="trust-item"><i class="fas fa-star" aria-hidden="true"></i> <span>4.9 stars (200+ reviews)</span></div>
+            <div style="background:#fef1e6; border-radius:2rem; padding:1rem; margin-top:2rem; text-align:center;">
+              <i class="fas fa-phone-alt" style="color:#b28b5e;" aria-hidden="true"></i> +91 98765 43210 <br> (10am - 7pm)
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div> <!-- container end -->
+
+  <footer>
+    <p>© 2026 Sarita Handmade Collection (SHC) — every piece tells a story</p>
+    <p style="margin-top:0.5rem;">follow us <i class="fab fa-instagram" style="color:#e4b394;" aria-hidden="true"></i> @saritahandmade</p>
+  </footer>
+
+  <!-- simple reveal animation -->
+  <script>
+    (function() {
+      const reveals = document.querySelectorAll('.reveal');
+      function checkReveal() {
+        for (let el of reveals) {
+          const windowHeight = window.innerHeight;
+          const rect = el.getBoundingClientRect();
+          const revealPoint = 100;
+          if (rect.top < windowHeight - revealPoint) {
+            el.classList.add('active');
+          }
+        }
+      }
+      window.addEventListener('load', checkReveal);
+      window.addEventListener('scroll', checkReveal);
+      checkReveal();
+
+      // smooth scroll for anchor links (accessible: keeps focus management)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.setAttribute('tabindex', '-1');
+            target.focus();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+
+  <!-- style for screen reader only labels -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+    .whatsapp-float { transition: 0.2s; }
+    .product-img { background-position: center 30%; }
+    @media (max-width:600px) { .hero { padding:2rem 1.5rem; } }
+  </style>
+</body>
+</html>
